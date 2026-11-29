@@ -1,20 +1,20 @@
-# kTndlc Client 1.3.0 — SpookyTime Edition (development source)
+# kTndlc Client 1.3.8 — Redline RU (development source)
 
 Minecraft 1.21.4 / Fabric / Java 21. This is a client-side mod source project. It is not a compiled or runtime-verified JAR.
 
 ## Approved project choices
 - Combat scope: full configurable module set (subject to server rules)
 - Visual scope: all planned visual groups
-- Primary GlassUI theme: purple
+- Interface theme: graphite-black Redline with dark-red accents
 - Server profile: SpookyTime (modules that automate inventory actions are gated by a server-address check)
 
 ## Implemented in this source revision
-- Existing GlassUI module browser, now using a purple accent palette
+- Redline ClickGUI with English module/category names and Russian subtitles
 - Existing movement/player/render/HUD modules from 1.2.0
 - AutoTotem: configurable health threshold, absorption option, name-based Totem match, attempts to swap a matching item into offhand; SpookyTime address gate enabled by default
 - AutoSwap: four key-triggered source/replacement modes; swaps the selected main-hand sphere/talisman with a matching inventory item; configurable sphere/talisman display-name keywords, cooldown and SpookyTime address gate
 - StaffList: displays the online player roster. It does **not** claim to identify staff accounts; reliable staff detection requires verified server-side signals or a user-maintained list
-- Config persistence for enabled modules, AutoSwap keywords/mode/delay, AutoTotem threshold/absorption, purple theme and SpookyTime profile label
+- Config persistence for enabled modules, AutoSwap keywords/mode/delay, AutoTotem threshold/absorption and SpookyTime profile label
 - GitHub Actions workflow for a later cloud build
 
 ## Not yet implemented / not verified
@@ -35,7 +35,7 @@ Minecraft 1.21.4 / Fabric / Java 21. This is a client-side mod source project. I
 - No anti-cheat bypass or staff-detection evasion is included.
 
 ## Build
-Requires Gradle 8.10.2 and Java 21. Run `gradle --no-daemon clean build` from this folder, or push to GitHub and run the included Actions workflow. The output JAR has not been produced or tested in this environment.
+Requires Gradle 8.11 and Java 21. Run `gradle --no-daemon clean build` from this folder, or push to GitHub and run the included Actions workflow. The output JAR has not been produced or tested in this environment.
 
 ### HUD Editor update
 Press `H` in-game to open the HUD Editor. Drag the left HUD widget stack or the right module-list panel to reposition it. Positions are saved to `config/ktndlc.json` when the editor closes. This first pass moves the two HUD groups as a whole; individual widget positioning, scaling, and opacity controls remain future work.
@@ -95,3 +95,8 @@ The Account Manager can be opened from the vanilla title screen using **kTndlc A
 ### InfoHUD dashboard (new source stage)
 
 The HUD category now includes an independently toggleable `InfoHUD` dashboard. Right-click it in ClickGUI to choose which information to show: FPS, ping, local clock, shortened player UUID (UID), coordinates, active potion/status effects with amplifier and remaining time, enabled non-HUD modules, and warnings. Warning filters include low health, low hunger, low armor/tool durability, and status effects expiring within 30 seconds. Each display item and warning type has its own ON/OFF setting. Preferences persist under `infoHud` in `config/ktndlc.json`. The module has its own rebindable toggle key in Options → Controls → kTndlc. The HUD is client-side; ping is only shown when connected to a multiplayer server. Compile and in-game layout verification are still pending.
+
+
+### 1.3.8 interface update
+
+The ClickGUI and module settings use a graphite/black Redline palette with dark-red accents. Module and category names remain in English; Russian descriptions appear directly below them. Settings retain their English identifiers with Russian explanations. The Account Manager, Waypoint Manager, HUD Editor and in-game HUD have Russian labels where applicable. This update is source-only until the GitHub Actions build succeeds and the resulting JAR is tested in Minecraft.

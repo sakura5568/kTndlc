@@ -11,10 +11,10 @@ import org.lwjgl.glfw.GLFW;
  * official Minecraft Launcher and never reads, stores, or handles access tokens.
  */
 public final class AccountManagerScreen extends Screen {
-    private static final int PANEL_W = 360;
+    private static final int PANEL_W = 440;
     private static final int PANEL_H = 218;
-    private static final int BG = 0xE8121B2A;
-    private static final int EDGE = 0xFFB58BFF;
+    private static final int BG = 0xE8101217;
+    private static final int EDGE = 0xFFE04444;
     private static final int TEXT = 0xFFF2F6FF;
     private static final int MUTED = 0xFF9EADC2;
     private int panelX;
@@ -36,32 +36,32 @@ public final class AccountManagerScreen extends Screen {
         panelY = (height - PANEL_H) / 2;
         context.fill(panelX, panelY, panelX + PANEL_W, panelY + PANEL_H, BG);
         context.fill(panelX, panelY, panelX + PANEL_W, panelY + 2, EDGE);
-        context.drawText(textRenderer, "KTNDLC ACCOUNT MANAGER", panelX + 16, panelY + 14, TEXT, true);
-        context.drawText(textRenderer, "CURRENT LAUNCHER PROFILE", panelX + 16, panelY + 43, EDGE, false);
+        context.drawText(textRenderer, "KTNDLC ACCOUNT MANAGER  •  МЕНЕДЖЕР АККАУНТОВ", panelX + 16, panelY + 14, TEXT, true);
+        context.drawText(textRenderer, "CURRENT LAUNCHER PROFILE  •  ПРОФИЛЬ ИЗ ЛАУНЧЕРА", panelX + 16, panelY + 43, EDGE, false);
 
         String username = client != null && client.getSession() != null
-                ? client.getSession().getUsername() : "Unavailable";
+                ? client.getSession().getUsername() : "Недоступно";
         context.fill(panelX + 14, panelY + 60, panelX + PANEL_W - 14, panelY + 91, 0x992B394D);
-        context.drawText(textRenderer, "Minecraft username", panelX + 23, panelY + 68, MUTED, false);
+        context.drawText(textRenderer, "Minecraft username  •  ИМЯ ИГРОКА", panelX + 23, panelY + 68, MUTED, false);
         context.drawText(textRenderer, username, panelX + 190, panelY + 68, TEXT, true);
 
-        context.drawText(textRenderer, "ACCOUNT SWITCHING", panelX + 16, panelY + 105, EDGE, false);
-        context.drawText(textRenderer, "For security, kTndlc does not collect or store", panelX + 16, panelY + 123, MUTED, false);
-        context.drawText(textRenderer, "Microsoft passwords, refresh tokens, or session keys.", panelX + 16, panelY + 136, MUTED, false);
-        context.drawText(textRenderer, "Switch profiles in the official Minecraft Launcher,", panelX + 16, panelY + 154, TEXT, false);
-        context.drawText(textRenderer, "then restart the game to use the selected account.", panelX + 16, panelY + 167, TEXT, false);
+        context.drawText(textRenderer, "ACCOUNT SWITCHING  •  СМЕНА АККАУНТА", panelX + 16, panelY + 105, EDGE, false);
+        context.drawText(textRenderer, "В целях безопасности kTndlc не собирает и не хранит", panelX + 16, panelY + 123, MUTED, false);
+        context.drawText(textRenderer, "пароли Microsoft, токены или ключи сессии.", panelX + 16, panelY + 136, MUTED, false);
+        context.drawText(textRenderer, "Смените профиль в официальном Minecraft Launcher,", panelX + 16, panelY + 154, TEXT, false);
+        context.drawText(textRenderer, "затем перезапустите игру для входа в аккаунт.", panelX + 16, panelY + 167, TEXT, false);
 
-        drawButton(context, panelX + 16, panelY + 188, 206, 20,
-                "OPEN MICROSOFT ACCOUNT PAGE", mouseX, mouseY);
+        drawButton(context, panelX + 16, panelY + 188, 250, 20,
+                "ACCOUNT PAGE  •  СТРАНИЦА АККАУНТА", mouseX, mouseY);
         drawButton(context, panelX + PANEL_W - 94, panelY + 188, 78, 20,
-                "BACK", mouseX, mouseY);
+                "BACK  •  НАЗАД", mouseX, mouseY);
         super.render(context, mouseX, mouseY, delta);
     }
 
     private void drawButton(DrawContext context, int x, int y, int w, int h,
                             String label, int mouseX, int mouseY) {
         boolean hovered = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
-        context.fill(x, y, x + w, y + h, hovered ? 0xFF59477A : 0xFF35445B);
+        context.fill(x, y, x + w, y + h, hovered ? 0xFF54272B : 0xFF292D35);
         context.fill(x, y, x + w, y + 1, EDGE);
         context.drawText(textRenderer, label, x + 7, y + 6, TEXT, false);
     }
@@ -71,7 +71,7 @@ public final class AccountManagerScreen extends Screen {
         if (button == 0) {
             int y = panelY + 188;
             if (mouseY >= y && mouseY <= y + 20) {
-                if (mouseX >= panelX + 16 && mouseX <= panelX + 222) {
+                if (mouseX >= panelX + 16 && mouseX <= panelX + 266) {
                     Util.getOperatingSystem().open("https://www.minecraft.net/msaprofile");
                     return true;
                 }

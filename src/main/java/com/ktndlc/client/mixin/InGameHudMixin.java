@@ -31,10 +31,10 @@ import java.time.format.DateTimeFormatter;
 
 @Mixin(InGameHud.class)
 public abstract class InGameHudMixin {
-    private static final int PANEL = 0xA9101724;
-    private static final int EDGE = 0x8872D7F5;
-    private static final int WHITE = 0xFFF2F6FF;
-    private static final int MUTED = 0xFFB7C4D8;
+    private static final int PANEL = 0xA9101217;
+    private static final int EDGE = 0xFFE04444;
+    private static final int WHITE = 0xFFF2F2F2;
+    private static final int MUTED = 0xFFB0B4BC;
 
     private void ktndlc$line(DrawContext ctx, MinecraftClient client, String value, int x, int y) {
         int w = client.textRenderer.getWidth(value) + 12;
@@ -52,7 +52,7 @@ public abstract class InGameHudMixin {
         int top = HudLayout.leftY;
 
         if (KTndlcClient.MODULES.enabled("Watermark")) {
-            ktndlc$line(context, client, "KTNDLC  |  GLASS", left, top);
+            ktndlc$line(context, client, "KTNDLC  |  REDLINE", left, top);
             top += 17;
         }
         if (KTndlcClient.MODULES.enabled("FPS")) {
@@ -69,7 +69,7 @@ public abstract class InGameHudMixin {
             top += 17;
         }
         if (KTndlcClient.MODULES.enabled("Waypoints")) {
-            ktndlc$line(context, client, "WAYPOINT  " + WaypointModule.lastWaypoint(), left, top);
+            ktndlc$line(context, client, "ТОЧКА  " + WaypointModule.lastWaypoint(), left, top);
             top += 17;
         }
         if (KTndlcClient.MODULES.enabled("Armor")) {
@@ -77,7 +77,7 @@ public abstract class InGameHudMixin {
             for (ItemStack stack : client.player.getInventory().armor) {
                 if (!stack.isEmpty()) armor.add(stack.getName().getString() + " " + (stack.getMaxDamage() == 0 ? "-" : (stack.getMaxDamage() - stack.getDamage()) * 100 / stack.getMaxDamage() + "%"));
             }
-            ktndlc$line(context, client, "ARMOR  " + (armor.isEmpty() ? "None" : String.join("  ", armor)), left, top);
+            ktndlc$line(context, client, "БРОНЯ  " + (armor.isEmpty() ? "Нет" : String.join("  ", armor)), left, top);
             top += 17;
         }
         if (KTndlcClient.MODULES.enabled("Potions")) {
@@ -91,11 +91,11 @@ public abstract class InGameHudMixin {
         }
         if (KTndlcClient.MODULES.enabled("Cooldowns")) {
             int pct = Math.round(client.player.getAttackCooldownProgress(0.0f) * 100);
-            ktndlc$line(context, client, "ATTACK COOLDOWN  " + pct + "%", left, top);
+            ktndlc$line(context, client, "ПЕРЕЗАРЯДКА АТАКИ  " + pct + "%", left, top);
         }
 
         if (KTndlcClient.MODULES.enabled("StaffList")) {
-            ktndlc$line(context, client, "ONLINE PLAYERS  " + StaffListModule.onlinePlayers().size(), left, top);
+            ktndlc$line(context, client, "ИГРОКОВ ОНЛАЙН  " + StaffListModule.onlinePlayers().size(), left, top);
             top += 17;
             int shown = 0;
             for (String playerName : StaffListModule.onlinePlayers()) {
@@ -108,7 +108,7 @@ public abstract class InGameHudMixin {
         if (KTndlcClient.MODULES.enabled("FarmStats")) {
             long seconds = FarmStatsModule.sessionSeconds();
             String duration = String.format(Locale.ROOT, "%02d:%02d:%02d", seconds / 3600, (seconds / 60) % 60, seconds % 60);
-            ktndlc$line(context, client, "FARM  " + duration + "  |  SALES " + FarmStatsModule.soldEvents(), left, top);
+            ktndlc$line(context, client, "ФАРМ  " + duration + "  |  ПРОДАЖ " + FarmStatsModule.soldEvents(), left, top);
             top += 17;
             ktndlc$line(context, client, String.format(Locale.ROOT, "RECOGNIZED INCOME  %.2f", FarmStatsModule.recognizedMoney()), left, top);
             top += 17;
@@ -157,7 +157,7 @@ public abstract class InGameHudMixin {
                 dashboardY += 17;
             }
             if (InfoHudModule.showEffects) {
-                ktndlc$line(context, client, "ACTIVE EFFECTS", left, dashboardY);
+                ktndlc$line(context, client, "АКТИВНЫЕ ЭФФЕКТЫ", left, dashboardY);
                 dashboardY += 16;
                 int shownEffects = 0;
                 for (var effect : client.player.getStatusEffects()) {
@@ -169,12 +169,12 @@ public abstract class InGameHudMixin {
                     if (++shownEffects >= 8 || dashboardY > context.getScaledWindowHeight() - 24) break;
                 }
                 if (shownEffects == 0) {
-                    ktndlc$line(context, client, "None", left, dashboardY);
+                    ktndlc$line(context, client, "Нет", left, dashboardY);
                     dashboardY += 15;
                 }
             }
             if (InfoHudModule.showActiveModules) {
-                ktndlc$line(context, client, "ACTIVE MODULES", left, dashboardY);
+                ktndlc$line(context, client, "АКТИВНЫЕ МОДУЛИ", left, dashboardY);
                 dashboardY += 16;
                 int shownModules = 0;
                 for (ClientModule active : KTndlcClient.MODULES.all()) {
@@ -184,39 +184,39 @@ public abstract class InGameHudMixin {
                     if (++shownModules >= 10 || dashboardY > context.getScaledWindowHeight() - 24) break;
                 }
                 if (shownModules == 0) {
-                    ktndlc$line(context, client, "None", left, dashboardY);
+                    ktndlc$line(context, client, "Нет", left, dashboardY);
                     dashboardY += 15;
                 }
             }
             if (InfoHudModule.showWarnings) {
                 List<String> warnings = new ArrayList<>();
                 if (InfoHudModule.warnLowHealth && client.player.getHealth() <= 6.0f)
-                    warnings.add("LOW HEALTH  " + String.format(Locale.ROOT, "%.1f HP", client.player.getHealth()));
+                    warnings.add("МАЛО ЗДОРОВЬЯ  " + String.format(Locale.ROOT, "%.1f HP", client.player.getHealth()));
                 if (InfoHudModule.warnLowFood && client.player.getHungerManager().getFoodLevel() <= 6)
-                    warnings.add("LOW FOOD  " + client.player.getHungerManager().getFoodLevel() + "/20");
+                    warnings.add("МАЛО ЕДЫ  " + client.player.getHungerManager().getFoodLevel() + "/20");
                 if (InfoHudModule.warnLowArmor) {
                     for (ItemStack armorStack : client.player.getInventory().armor) {
                         if (!armorStack.isEmpty() && armorStack.getMaxDamage() > 0) {
                             int remaining = (armorStack.getMaxDamage() - armorStack.getDamage()) * 100 / armorStack.getMaxDamage();
-                            if (remaining <= 20) warnings.add("LOW DURABILITY  " + armorStack.getName().getString() + " " + remaining + "%");
+                            if (remaining <= 20) warnings.add("НИЗКАЯ ПРОЧНОСТЬ  " + armorStack.getName().getString() + " " + remaining + "%");
                         }
                     }
                     ItemStack held = client.player.getMainHandStack();
                     if (!held.isEmpty() && held.getMaxDamage() > 0) {
                         int remaining = (held.getMaxDamage() - held.getDamage()) * 100 / held.getMaxDamage();
-                        if (remaining <= 15) warnings.add("ITEM ALMOST BROKEN  " + remaining + "%");
+                        if (remaining <= 15) warnings.add("ПРЕДМЕТ СЛОМАН  " + remaining + "%");
                     }
                 }
                 if (InfoHudModule.warnExpiringEffects) {
                     for (var effect : client.player.getStatusEffects()) {
                         int seconds = effect.getDuration() / 20;
                         if (seconds > 0 && seconds <= 30) {
-                            warnings.add("EFFECT ENDING  " + effect.getEffectType().value().getName().getString() + " " + seconds + "s");
+                            warnings.add("ЭФФЕКТ ЗАКАНЧИВАЕТСЯ  " + effect.getEffectType().value().getName().getString() + " " + seconds + "s");
                         }
                     }
                 }
                 if (!warnings.isEmpty()) {
-                    ktndlc$line(context, client, "WARNINGS", left, dashboardY);
+                    ktndlc$line(context, client, "ПРЕДУПРЕЖДЕНИЯ", left, dashboardY);
                     dashboardY += 16;
                     for (String warning : warnings) {
                         ktndlc$line(context, client, "! " + warning, left, dashboardY);

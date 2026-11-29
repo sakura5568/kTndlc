@@ -10,8 +10,8 @@ import org.lwjgl.glfw.GLFW;
 
 /** Compact in-GUI controls for modules with configurable client-side options. */
 public final class ModuleSettingsScreen extends Screen {
-    private static final int PANEL_W = 300, ROW_H = 28;
-    private static final int BG = 0xE8121B2A, EDGE = 0xFFB58BFF, TEXT = 0xFFF2F6FF, MUTED = 0xFF9EADC2;
+    private static final int PANEL_W = 330, ROW_H = 32;
+    private static final int BG = 0xE8101217, EDGE = 0xFFE04444, TEXT = 0xFFF2F2F2, MUTED = 0xFF9B9FA8;
     private final ClientModule module;
     private int panelX, panelY;
     private int activeSlider = -1;
@@ -73,30 +73,32 @@ public final class ModuleSettingsScreen extends Screen {
     @Override public void render(DrawContext c, int mx, int my, float delta) {
         c.fill(0, 0, width, height, 0x99050910);
         panelX = (width - PANEL_W) / 2;
-        int panelH = 64 + Math.max(1, labels.length) * ROW_H + 30;
+        int panelH = 72 + Math.max(1, labels.length) * ROW_H + 24;
         panelY = Math.max(8, (height - panelH) / 2);
         c.fill(panelX, panelY, panelX + PANEL_W, panelY + panelH, BG);
         c.fill(panelX, panelY, panelX + PANEL_W, panelY + 2, EDGE);
-        c.drawText(textRenderer, module.name() + " SETTINGS", panelX + 14, panelY + 13, TEXT, true);
-        c.drawText(textRenderer, "LEFT CLICK: CHANGE  |  ESC: BACK", panelX + 14, panelY + 31, MUTED, false);
-        if (module.name().equals("HitMarker")) c.drawText(textRenderer, "* Fill/Glow use vanilla outline fallback", panelX + 14, panelY + 43, MUTED, false);
+        c.drawText(textRenderer, module.name() + " SETTINGS", panelX + 14, panelY + 10, TEXT, true);
+        c.drawText(textRenderer, UiText.module(module.name()), panelX + 14, panelY + 23, 0xFF9B9FA8, false);
+        c.drawText(textRenderer, "ЛКМ — изменить  |  ESC — назад", panelX + 14, panelY + 40, MUTED, false);
+        if (module.name().equals("HitMarker")) c.drawText(textRenderer, "Заливка/свечение используют стандартную обводку", panelX + 14, panelY + 53, MUTED, false);
         if (labels.length == 0) {
-            c.drawText(textRenderer, "No editable options for this module yet.", panelX + 14, panelY + 65, MUTED, false);
+            c.drawText(textRenderer, "У этого модуля пока нет доступных настроек.", panelX + 14, panelY + 65, MUTED, false);
         }
         for (int i = 0; i < labels.length; i++) {
             int y = rowY(i);
-            c.fill(panelX + 9, y, panelX + PANEL_W - 9, y + ROW_H - 3, 0x662B394D);
-            c.drawText(textRenderer, labels[i], panelX + 16, y + 8, TEXT, false);
+            c.fill(panelX + 9, y, panelX + PANEL_W - 9, y + ROW_H - 3, 0x6621262D);
+            c.drawText(textRenderer, labels[i], panelX + 16, y + 2, TEXT, false);
+            c.drawText(textRenderer, UiText.setting(labels[i]), panelX + 16, y + 15, 0xFF9B9FA8, false);
             if (isSlider(i)) {
                 float value = sliderValue(i);
                 float min = sliderMin(i), max = sliderMax(i);
                 int sx = panelX + 190, ex = panelX + PANEL_W - 18;
-                c.fill(sx, y + 12, ex, y + 17, 0xFF536176);
+                c.fill(sx, y + 23, ex, y + 27, 0xFF536176);
                 int knob = sx + Math.round((value - min) / (max - min) * (ex - sx));
-                c.fill(knob - 3, y + 8, knob + 3, y + 21, EDGE);
-                c.drawText(textRenderer, format(value), panelX + PANEL_W - 58, y + 2, EDGE, false);
+                c.fill(knob - 3, y + 18, knob + 3, y + 31, EDGE);
+                c.drawText(textRenderer, format(value), panelX + PANEL_W - 58, y + 4, EDGE, false);
             } else {
-                c.drawText(textRenderer, buttonValue(i), panelX + 196, y + 8, EDGE, false);
+                c.drawText(textRenderer, buttonValue(i), panelX + 196, y + 9, EDGE, false);
             }
         }
         super.render(c, mx, my, delta);
@@ -165,7 +167,7 @@ public final class ModuleSettingsScreen extends Screen {
     private String format(float v) { return String.format(java.util.Locale.ROOT, "%.2f", v); }
     private String buttonValue(int i) {
         return switch (module.name()) {
-            case "SwordVisuals" -> i == 4 ? onOff(SwordVisualsModule.mainHand) : i == 5 ? onOff(SwordVisualsModule.offHand) : "CYCLE";
+            case "SwordVisuals" -> i == 4 ? onOff(SwordVisualsModule.mainHand) : i == 5 ? onOff(SwordVisualsModule.offHand) : "СМЕНИТЬ";
             case "Killaura" -> switch (i) { case 3 -> onOff(KillauraModule.playersOnly); case 4 -> onOff(KillauraModule.rotate); case 5 -> onOff(KillauraModule.requireAttackKey); default -> "—"; };
             case "Hitbox" -> i == 1 ? onOff(HitboxModule.playersOnly) : "—";
             case "BlockESP" -> switch (i) { case 1 -> onOff(BlockEspModule.ores); case 2 -> onOff(BlockEspModule.chests); case 3 -> onOff(BlockEspModule.spawners); default -> "—"; };
@@ -177,14 +179,14 @@ public final class ModuleSettingsScreen extends Screen {
                 case 1 -> AutoSwapModule.sphereKeyword;
                 case 2 -> AutoSwapModule.talismanKeyword;
                 case 4 -> onOff(AutoSwapModule.onlyOnSpookyTime);
-                default -> "Options > Controls";
+                default -> "Настройки > Управление";
             };
             case "AutoTotem" -> i == 1 ? onOff(AutoTotemModule.includeAbsorption) : onOff(AutoTotemModule.onlyOnSpookyTime);
             case "Atmosphere" -> i == 1 ? onOff(AtmosphereModule.tintFog) : onOff(AtmosphereModule.changeDistance);
-            case "CustomSky" -> "CYCLE";
+            case "CustomSky" -> "СМЕНИТЬ";
             case "AutoSell" -> i == 0 ? AutoSellModule.command : "" + (i == 1 ? AutoSellModule.intervalSeconds + "s" : AutoSellModule.fullnessPercent + "%");
             case "AutoReconnect" -> AutoReconnectModule.delaySeconds + "s";
-            case "FarmStats" -> "RESET";
+            case "FarmStats" -> "СБРОС";
             case "InfoHUD" -> switch (i) {
                 case 0 -> onOff(InfoHudModule.showFps); case 1 -> onOff(InfoHudModule.showPing);
                 case 2 -> onOff(InfoHudModule.showTime); case 3 -> onOff(InfoHudModule.showUid);
@@ -196,7 +198,7 @@ public final class ModuleSettingsScreen extends Screen {
             default -> "—";
         };
     }
-    private String onOff(boolean v) { return v ? "ON" : "OFF"; }
+    private String onOff(boolean v) { return v ? "ВКЛ" : "ВЫКЛ"; }
 
     private void updateSlider(int index, double mouseX) {
         int sx = panelX + 190, ex = panelX + PANEL_W - 18;

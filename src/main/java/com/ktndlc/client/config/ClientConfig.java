@@ -48,6 +48,12 @@ public final class ClientConfig {
                     if (modules.has(module.name())) module.setEnabled(modules.get(module.name()).getAsBoolean());
                 }
             }
+            if (root.has("moduleKeys") && root.get("moduleKeys").isJsonObject()) {
+                JsonObject keys = root.getAsJsonObject("moduleKeys");
+                for (ClientModule module : manager.all()) {
+                    if (keys.has(module.name())) module.setKeyCode(keys.get(module.name()).getAsInt());
+                }
+            }
             if (root.has("infoHud")) {
                 JsonObject info = root.getAsJsonObject("infoHud");
                 if (info.has("showFps")) InfoHudModule.showFps = info.get("showFps").getAsBoolean();
@@ -181,6 +187,9 @@ public final class ClientConfig {
             JsonObject modules = new JsonObject();
             for (ClientModule module : manager.all()) modules.addProperty(module.name(), module.enabled());
             root.add("modules", modules);
+            JsonObject moduleKeys = new JsonObject();
+            for (ClientModule module : manager.all()) moduleKeys.addProperty(module.name(), module.keyCode());
+            root.add("moduleKeys", moduleKeys);
             com.google.gson.JsonArray waypoints = new com.google.gson.JsonArray();
             for (WaypointModule.Waypoint point : WaypointModule.all()) {
                 JsonObject item = new JsonObject();

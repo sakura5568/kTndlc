@@ -7,6 +7,7 @@ public abstract class ClientModule {
     private final String description;
     private final Category category;
     private boolean enabled;
+    private int keyCode = -1;
 
     protected ClientModule(String name, String description, Category category) {
         this.name = name;
@@ -17,6 +18,8 @@ public abstract class ClientModule {
     public final String description() { return description; }
     public final Category category() { return category; }
     public final boolean enabled() { return enabled; }
+    public final int keyCode() { return keyCode; }
+    public final void setKeyCode(int value) { keyCode = value; }
     public final void setEnabled(boolean value) {
         if (enabled == value) return;
         enabled = value;

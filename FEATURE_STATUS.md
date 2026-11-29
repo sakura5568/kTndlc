@@ -152,3 +152,21 @@ HitMarker settings now include selectable modes (Crosshair, Outline, Full Fill, 
 - Added configurable PvP target selection and automatic attacks.
 - Settings: range, field of view, attack delay, players-only filter, rotation, and require attack key.
 - Source addition only; compile and in-game behavior still require validation.
+
+
+## 1.3.8 — Redline interface and Russian secondary labels
+
+- Reworked ClickGUI colors to the graphite/black Redline palette with dark-red accents; removed the purple GlassUI accent from the main screens.
+- Kept module and category names in English and added Russian descriptions directly beneath them.
+- Changed module cards to a three-column layout so the HUD category fits more comfortably.
+- Added Russian secondary labels to module settings while preserving the English setting names.
+- Updated the Account Manager, Waypoint Manager, HUD Editor and in-game HUD labels to Russian where appropriate.
+- ON/OFF states are displayed as ВКЛ/ВЫКЛ.
+- This source update has not yet been compiled or tested in Minecraft. The GitHub Actions build must pass before replacing the installed JAR.
+
+## Version 1.3.9 — per-module mouse-wheel keybinds
+- Middle-click (mouse wheel button) on a module card starts key capture for that module.
+- Press any keyboard key to assign it as the module toggle; the assigned key toggles the module when no screen is open.
+- Escape cancels key capture; Backspace/Delete clears the module keybind.
+- Per-module keybinds are stored in `config/ktndlc.json` under `moduleKeys` and restored on next launch.
+- The assigned key is also registered in Minecraft Controls under the kTndlc category.

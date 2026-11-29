@@ -10,7 +10,7 @@ import java.util.List;
 /** Simple waypoint manager: add at current position and remove saved entries. */
 public final class WaypointScreen extends Screen {
     private static final int PANEL_W = 390, ROW_H = 25;
-    private static final int BG = 0xE8121B2A, EDGE = 0xFFB58BFF, TEXT = 0xFFF2F6FF, MUTED = 0xFF9EADC2;
+    private static final int BG = 0xE8101217, EDGE = 0xFFE04444, TEXT = 0xFFF2F6FF, MUTED = 0xFF9EADC2;
     private int panelX, panelY;
     public WaypointScreen() { super(Text.literal("kTndlc Waypoints")); }
     @Override public boolean shouldPause() { return false; }
@@ -24,23 +24,23 @@ public final class WaypointScreen extends Screen {
         panelY = Math.max(8, (height - panelH) / 2);
         c.fill(panelX, panelY, panelX + PANEL_W, panelY + panelH, BG);
         c.fill(panelX, panelY, panelX + PANEL_W, panelY + 2, EDGE);
-        c.drawText(textRenderer, "WAYPOINT MANAGER", panelX + 14, panelY + 12, TEXT, true);
-        c.drawText(textRenderer, "ADD VIA BUTTON  |  CLICK ENTRY TO REMOVE  |  ESC: BACK", panelX + 14, panelY + 30, MUTED, false);
+        c.drawText(textRenderer, "WAYPOINT MANAGER  •  МЕНЕДЖЕР ТОЧЕК", panelX + 14, panelY + 12, TEXT, true);
+        c.drawText(textRenderer, "КНОПКА — ДОБАВИТЬ  |  НАЖМИ НА ТОЧКУ — УДАЛИТЬ", panelX + 14, panelY + 30, MUTED, false);
         int bx = panelX + 14, by = panelY + 52;
-        c.fill(bx, by, panelX + PANEL_W - 14, by + 23, 0xFF35445B);
-        c.drawText(textRenderer, "ADD WAYPOINT AT MY POSITION", bx + 8, by + 7, EDGE, false);
-        if (points.isEmpty()) c.drawText(textRenderer, "No waypoints saved yet.", panelX + 16, by + 36, MUTED, false);
+        c.fill(bx, by, panelX + PANEL_W - 14, by + 23, 0xFF292D35);
+        c.drawText(textRenderer, "ADD WAYPOINT  •  ДОБАВИТЬ", bx + 8, by + 7, EDGE, false);
+        if (points.isEmpty()) c.drawText(textRenderer, "Точек пока нет", panelX + 16, by + 36, MUTED, false);
         for (int i = 0; i < visible; i++) {
             WaypointModule.Waypoint point = points.get(i);
             int y = by + 31 + i * ROW_H;
-            c.fill(panelX + 10, y, panelX + PANEL_W - 10, y + ROW_H - 2, 0x662B394D);
+            c.fill(panelX + 10, y, panelX + PANEL_W - 10, y + ROW_H - 2, 0x6621262D);
             String label = point.name() + "  " + point.x() + ", " + point.y() + ", " + point.z();
             c.drawText(textRenderer, label, panelX + 17, y + 7, TEXT, false);
             String dim = point.dimension().substring(point.dimension().indexOf(':') + 1);
             c.drawText(textRenderer, dim, panelX + 245, y + 7, MUTED, false);
-            c.drawText(textRenderer, "REMOVE", panelX + PANEL_W - 62, y + 7, 0xFFFF9B9B, false);
+            c.drawText(textRenderer, "УДАЛИТЬ", panelX + PANEL_W - 62, y + 7, 0xFFFF9B9B, false);
         }
-        if (points.size() > visible) c.drawText(textRenderer, "+" + (points.size() - visible) + " more saved", panelX + 16, by + 31 + visible * ROW_H, MUTED, false);
+        if (points.size() > visible) c.drawText(textRenderer, "+" + (points.size() - visible) + " ещё сохранено", panelX + 16, by + 31 + visible * ROW_H, MUTED, false);
         super.render(c, mx, my, delta);
     }
 

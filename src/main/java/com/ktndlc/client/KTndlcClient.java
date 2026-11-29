@@ -33,6 +33,24 @@ public final class KTndlcClient implements ClientModInitializer {
     private static KeyBinding addWaypointKey;
     private static KeyBinding waypointManagerKey;
     private static final Map<String, KeyBinding> moduleToggleKeys = new LinkedHashMap<>();
+    private static String pendingModuleKeybind;
+
+    public static void beginModuleKeybind(String moduleName) { pendingModuleKeybind = moduleName; }
+    public static boolean isWaitingForModuleKeybind() { return pendingModuleKeybind != null; }
+    public static String pendingModuleKeybind() { return pendingModuleKeybind; }
+    public static void cancelModuleKeybind() { pendingModuleKeybind = null; }
+    public static void applyModuleKeybind(int keyCode, int scanCode) {
+        if (pendingModuleKeybind == null) return;
+        var module = MODULES == null ? null : MODULES.byName(pendingModuleKeybind);
+        KeyBinding binding = moduleToggleKeys.get(pendingModuleKeybind);
+        if (module != null && binding != null) {
+            module.setKeyCode(keyCode);
+            binding.setBoundKey(keyCode < 0 ? InputUtil.UNKNOWN_KEY : InputUtil.fromKeyCode(keyCode, scanCode));
+            KeyBinding.updateKeysByCode();
+            if (CONFIG != null) CONFIG.save(MODULES);
+        }
+        pendingModuleKeybind = null;
+    }
 
     @Override
     public void onInitializeClient() {
@@ -60,7 +78,7 @@ public final class KTndlcClient implements ClientModInitializer {
         for (var module : MODULES.all()) {
             String key = "key.ktndlc.module." + module.name().toLowerCase(Locale.ROOT);
             KeyBinding binding = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                    key, InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "category.ktndlc"));
+                    key, InputUtil.Type.KEYSYM, module.keyCode() < 0 ? GLFW.GLFW_KEY_UNKNOWN : module.keyCode(), "category.ktndlc"));
             moduleToggleKeys.put(module.name(), binding);
         }
 
@@ -69,7 +87,7 @@ public final class KTndlcClient implements ClientModInitializer {
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof TitleScreen) {
            Screens.getButtons(screen).add(net.minecraft.client.gui.widget.ButtonWidget.builder(
-                        net.minecraft.text.Text.literal("kTndlc Accounts"),
+                        net.minecraft.text.Text.literal("kTndlc Accounts • Аккаунты"),
                         button -> client.setScreen(new AccountManagerScreen()))
                         .dimensions(scaledWidth / 2 - 100, scaledHeight - 30, 200, 20)
                         .build());
