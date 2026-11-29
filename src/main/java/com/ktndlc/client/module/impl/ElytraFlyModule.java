@@ -12,7 +12,7 @@ public final class ElytraFlyModule extends ClientModule {
     public ElytraFlyModule() { super("ElytraFly", "Adjusts horizontal and vertical steering while gliding", Category.MOVEMENT); }
 
     @Override public void onTick(MinecraftClient client) {
-        if (client.player == null || !client.player.isFallFlying()) return;
+     if (client.player == null || !client.player.isGliding()) return;
         var player = client.player;
         var velocity = player.getVelocity();
         double yaw = Math.toRadians(player.getYaw());
