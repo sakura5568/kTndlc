@@ -10,7 +10,7 @@ public final class StrafeModule extends ClientModule {
     public StrafeModule() { super("Strafe", "Adds configurable directional air control", Category.MOVEMENT); }
 
     @Override public void onTick(MinecraftClient client) {
-        if (client.player == null || client.player.isOnGround() || client.player.isFallFlying()) return;
+   if (client.player == null || client.player.isOnGround() || client.player.isGliding()) return;
         var player = client.player;
         double forward = player.input.movementForward;
         double sideways = player.input.movementSideways;
