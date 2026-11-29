@@ -23,7 +23,7 @@ public final class InventoryMoveModule extends ClientModule {
     }
 
     private boolean pressed(long window, net.minecraft.client.option.KeyBinding binding) {
-        int code = binding.getBoundKey().getCode();
+ int code = InputUtil.fromTranslationKey(binding.getBoundKeyTranslationKey()).getCode();
         if (code < 0) return false;
         return InputUtil.isKeyPressed(window, code);
     }
