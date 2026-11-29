@@ -12,7 +12,7 @@ public final class SafeWalkModule extends ClientModule {
     @Override public void onTick(MinecraftClient client) {
         if (client.player == null || client.world == null) return;
         var player = client.player;
-        if (!player.isOnGround() || player.isFallFlying() || player.isSneaking()) return;
+      if (!player.isOnGround() || player.isGliding() || player.isSneaking()) return;
         double dx = player.getVelocity().x;
         double dz = player.getVelocity().z;
         if (Math.abs(dx) + Math.abs(dz) < 0.015) return;
