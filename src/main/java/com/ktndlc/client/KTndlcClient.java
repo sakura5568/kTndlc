@@ -1,3 +1,4 @@
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 package com.ktndlc.client;
 
 import com.ktndlc.client.config.ClientConfig;
@@ -67,7 +68,7 @@ public final class KTndlcClient implements ClientModInitializer {
         // remains delegated to the official Minecraft Launcher.
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof TitleScreen) {
-                screen.addDrawableChild(net.minecraft.client.gui.widget.ButtonWidget.builder(
+           Screens.getButtons(screen).add(net.minecraft.client.gui.widget.ButtonWidget.builder(
                         net.minecraft.text.Text.literal("kTndlc Accounts"),
                         button -> client.setScreen(new AccountManagerScreen()))
                         .dimensions(scaledWidth / 2 - 100, scaledHeight - 30, 200, 20)
