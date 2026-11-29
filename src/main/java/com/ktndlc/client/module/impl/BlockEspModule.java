@@ -9,7 +9,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
-import net.minecraft.client.render.WorldRenderer;
+import net.minecraft.client.render.VertexRendering;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
@@ -45,7 +45,7 @@ public final class BlockEspModule extends ClientModule {
                     int color = color(state);
                     if (color == 0) continue;
                     Box box = new Box(pos).expand(0.002);
-                    WorldRenderer.drawBox(matrices, lines, box, ((color >> 16) & 255) / 255f, ((color >> 8) & 255) / 255f, (color & 255) / 255f, 0.95f);
+                   VertexRendering.drawBox(matrices, lines, box, ((color >> 16) & 255) / 255f, ((color >> 8) & 255) / 255f, (color & 255) / 255f, 0.95f);
                 }
             }
         }
