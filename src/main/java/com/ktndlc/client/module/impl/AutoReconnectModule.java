@@ -4,7 +4,7 @@ import com.ktndlc.client.module.Category;
 import com.ktndlc.client.module.ClientModule;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.DisconnectedScreen;
-import net.minecraft.client.gui.screen.ConnectScreen;
+import net.minecraft.client.gui.screen.multiplayer.ConnectScreen;
 import net.minecraft.client.network.ServerAddress;
 
 /** Reconnects to the last multiplayer server after a disconnect screen appears. */
@@ -22,6 +22,6 @@ public final class AutoReconnectModule extends ClientModule {
         if (ticks < Math.max(1, delaySeconds) * 20) return;
         attempted = true;
         var server = client.getCurrentServerEntry();
-        ConnectScreen.connect(client.currentScreen, client, ServerAddress.parse(server.address), server, false);
+       ConnectScreen.connect(client.currentScreen, client, ServerAddress.parse(server.address), server, false, null);
     }
 }
