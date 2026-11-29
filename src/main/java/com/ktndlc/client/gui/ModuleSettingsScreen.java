@@ -11,11 +11,18 @@ import org.lwjgl.glfw.GLFW;
 /** Compact in-GUI controls for modules with configurable client-side options. */
 public final class ModuleSettingsScreen extends Screen {
     private static final int PANEL_W = 330, ROW_H = 32;
-    private static final int BG = 0xE8101217, EDGE = 0xFFE04444, TEXT = 0xFFF2F2F2, MUTED = 0xFF9B9FA8;
+    private static final int BG = 0xF016101D, EDGE = 0xFFE044FF, TEXT = 0xFFF8F1FF, MUTED = 0xFFB8AFC8;
     private final ClientModule module;
     private int panelX, panelY;
     private int activeSlider = -1;
     private final String[] labels;
+    private final long openedAtNanos = System.nanoTime();
+
+    private float openEase() {
+        float t = Math.max(0.0f, Math.min(1.0f, (System.nanoTime() - openedAtNanos) / 220_000_000.0f));
+        float inv = 1.0f - t;
+        return 1.0f - inv * inv * inv;
+    }
 
     public ModuleSettingsScreen(ClientModule module) {
         super(Text.literal("kTndlc Settings - " + module.name()));
@@ -71,14 +78,22 @@ public final class ModuleSettingsScreen extends Screen {
     }
 
     @Override public void render(DrawContext c, int mx, int my, float delta) {
-        c.fill(0, 0, width, height, 0x99050910);
+        float progress = openEase();
+        c.fill(0, 0, width, height, ((int) (0x99 * progress) << 24) | 0x00050910);
+        var matrices = c.getMatrices();
+        matrices.push();
+        float scale = 0.97f + 0.03f * progress;
+        matrices.translate(width / 2.0, height / 2.0, 0.0);
+        matrices.scale(scale, scale, 1.0f);
+        matrices.translate(-width / 2.0, -height / 2.0, 0.0);
+        matrices.translate(0.0, (1.0f - progress) * 9.0f, 0.0);
         panelX = (width - PANEL_W) / 2;
         int panelH = 72 + Math.max(1, labels.length) * ROW_H + 24;
         panelY = Math.max(8, (height - panelH) / 2);
         c.fill(panelX, panelY, panelX + PANEL_W, panelY + panelH, BG);
         c.fill(panelX, panelY, panelX + PANEL_W, panelY + 2, EDGE);
         c.drawText(textRenderer, module.name() + " SETTINGS", panelX + 14, panelY + 10, TEXT, true);
-        c.drawText(textRenderer, UiText.module(module.name()), panelX + 14, panelY + 23, 0xFF9B9FA8, false);
+        c.drawText(textRenderer, UiText.module(module.name()), panelX + 14, panelY + 23, 0xFFB8AFC8, false);
         c.drawText(textRenderer, "ЛКМ — изменить  |  ESC — назад", panelX + 14, panelY + 40, MUTED, false);
         if (module.name().equals("HitMarker")) c.drawText(textRenderer, "Заливка/свечение используют стандартную обводку", panelX + 14, panelY + 53, MUTED, false);
         if (labels.length == 0) {
@@ -88,7 +103,7 @@ public final class ModuleSettingsScreen extends Screen {
             int y = rowY(i);
             c.fill(panelX + 9, y, panelX + PANEL_W - 9, y + ROW_H - 3, 0x6621262D);
             c.drawText(textRenderer, labels[i], panelX + 16, y + 2, TEXT, false);
-            c.drawText(textRenderer, UiText.setting(labels[i]), panelX + 16, y + 15, 0xFF9B9FA8, false);
+            c.drawText(textRenderer, UiText.setting(labels[i]), panelX + 16, y + 15, 0xFFB8AFC8, false);
             if (isSlider(i)) {
                 float value = sliderValue(i);
                 float min = sliderMin(i), max = sliderMax(i);
@@ -102,6 +117,7 @@ public final class ModuleSettingsScreen extends Screen {
             }
         }
         super.render(c, mx, my, delta);
+        matrices.pop();
     }
 
     private float sliderValue(int i) {

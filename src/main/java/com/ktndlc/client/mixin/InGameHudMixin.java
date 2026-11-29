@@ -31,10 +31,10 @@ import java.time.format.DateTimeFormatter;
 
 @Mixin(InGameHud.class)
 public abstract class InGameHudMixin {
-    private static final int PANEL = 0xA9101217;
-    private static final int EDGE = 0xFFE04444;
-    private static final int WHITE = 0xFFF2F2F2;
-    private static final int MUTED = 0xFFB0B4BC;
+    private static final int PANEL = 0xB51A1024;
+    private static final int EDGE = 0xFFE044FF;
+    private static final int WHITE = 0xFFF8F1FF;
+    private static final int MUTED = 0xFFC7BBD4;
 
     private void ktndlc$line(DrawContext ctx, MinecraftClient client, String value, int x, int y) {
         int w = client.textRenderer.getWidth(value) + 12;

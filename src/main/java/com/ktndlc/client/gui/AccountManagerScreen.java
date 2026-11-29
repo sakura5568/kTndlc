@@ -13,10 +13,10 @@ import org.lwjgl.glfw.GLFW;
 public final class AccountManagerScreen extends Screen {
     private static final int PANEL_W = 440;
     private static final int PANEL_H = 218;
-    private static final int BG = 0xE8101217;
-    private static final int EDGE = 0xFFE04444;
-    private static final int TEXT = 0xFFF2F6FF;
-    private static final int MUTED = 0xFF9EADC2;
+    private static final int BG = 0xF016101D;
+    private static final int EDGE = 0xFFE044FF;
+    private static final int TEXT = 0xFFF8F1FF;
+    private static final int MUTED = 0xFFB8AFC8;
     private int panelX;
     private int panelY;
 
@@ -41,7 +41,7 @@ public final class AccountManagerScreen extends Screen {
 
         String username = client != null && client.getSession() != null
                 ? client.getSession().getUsername() : "Недоступно";
-        context.fill(panelX + 14, panelY + 60, panelX + PANEL_W - 14, panelY + 91, 0x992B394D);
+        context.fill(panelX + 14, panelY + 60, panelX + PANEL_W - 14, panelY + 91, 0xAA2B2038);
         context.drawText(textRenderer, "Minecraft username  •  ИМЯ ИГРОКА", panelX + 23, panelY + 68, MUTED, false);
         context.drawText(textRenderer, username, panelX + 190, panelY + 68, TEXT, true);
 
@@ -61,7 +61,7 @@ public final class AccountManagerScreen extends Screen {
     private void drawButton(DrawContext context, int x, int y, int w, int h,
                             String label, int mouseX, int mouseY) {
         boolean hovered = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
-        context.fill(x, y, x + w, y + h, hovered ? 0xFF54272B : 0xFF292D35);
+        context.fill(x, y, x + w, y + h, hovered ? 0xFF49205F : 0xFF30203D);
         context.fill(x, y, x + w, y + 1, EDGE);
         context.drawText(textRenderer, label, x + 7, y + 6, TEXT, false);
     }

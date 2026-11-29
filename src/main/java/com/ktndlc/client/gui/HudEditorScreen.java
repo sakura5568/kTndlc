@@ -12,31 +12,31 @@ public final class HudEditorScreen extends Screen {
     private boolean draggingLeft;
     private boolean draggingRight;
     private int dragOffsetX, dragOffsetY;
-    private static final int RED = 0xFFE04444;
+    private static final int RED = 0xFFE044FF;
 
     public HudEditorScreen() { super(Text.literal("kTndlc HUD Editor")); }
     @Override public boolean shouldPause() { return false; }
 
     @Override public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
-        ctx.fill(0, 0, width, height, 0x99060A12);
-        ctx.drawCenteredTextWithShadow(textRenderer, "HUD EDITOR  •  РЕДАКТОР HUD", width / 2, 18, 0xFFF2F6FF);
-        ctx.drawCenteredTextWithShadow(textRenderer, "СЛЕВА: HUD     СПРАВА: СПИСОК МОДУЛЕЙ     ESC: СОХРАНИТЬ И ВЫЙТИ", width / 2, 32, 0xFFB7C4D8);
+        ctx.fill(0, 0, width, height, 0x99070010);
+        ctx.drawCenteredTextWithShadow(textRenderer, "HUD EDITOR  •  РЕДАКТОР HUD", width / 2, 18, 0xFFF8F1FF);
+        ctx.drawCenteredTextWithShadow(textRenderer, "СЛЕВА: HUD     СПРАВА: СПИСОК МОДУЛЕЙ     ESC: СОХРАНИТЬ И ВЫЙТИ", width / 2, 32, 0xFFB8AFC8);
         drawPanel(ctx, HudLayout.leftX, HudLayout.leftY, "kTndlc  |  HUD", "FPS  144", "XYZ  120.0  64.0  -32.0");
         int rightX = width - HudLayout.rightMargin - 132;
-        ctx.fill(rightX, HudLayout.rightY, rightX + 132, HudLayout.rightY + 68, 0xC9101217);
+        ctx.fill(rightX, HudLayout.rightY, rightX + 132, HudLayout.rightY + 68, 0xD916101D);
         ctx.fill(rightX, HudLayout.rightY, rightX + 132, HudLayout.rightY + 2, RED);
-        ctx.drawText(textRenderer, "MODULE LIST  •  МОДУЛИ", rightX + 7, HudLayout.rightY + 7, 0xFFF2F6FF, true);
-        ctx.drawText(textRenderer, "AutoTotem", rightX + 7, HudLayout.rightY + 23, 0xFFB7C4D8, false);
-        ctx.drawText(textRenderer, "Fullbright", rightX + 7, HudLayout.rightY + 38, 0xFFB7C4D8, false);
-        ctx.drawText(textRenderer, "Sprint", rightX + 7, HudLayout.rightY + 53, 0xFFB7C4D8, false);
+        ctx.drawText(textRenderer, "MODULE LIST  •  МОДУЛИ", rightX + 7, HudLayout.rightY + 7, 0xFFF8F1FF, true);
+        ctx.drawText(textRenderer, "AutoTotem", rightX + 7, HudLayout.rightY + 23, 0xFFB8AFC8, false);
+        ctx.drawText(textRenderer, "Fullbright", rightX + 7, HudLayout.rightY + 38, 0xFFB8AFC8, false);
+        ctx.drawText(textRenderer, "Sprint", rightX + 7, HudLayout.rightY + 53, 0xFFB8AFC8, false);
         super.render(ctx, mouseX, mouseY, delta);
     }
 
     private void drawPanel(DrawContext ctx, int x, int y, String... lines) {
         int h = lines.length * 16 + 8;
-        ctx.fill(x, y, x + 154, y + h, 0xC9101217);
+        ctx.fill(x, y, x + 154, y + h, 0xD916101D);
         ctx.fill(x, y, x + 154, y + 2, RED);
-        for (int i = 0; i < lines.length; i++) ctx.drawText(textRenderer, lines[i], x + 7, y + 7 + i * 16, 0xFFF2F6FF, true);
+        for (int i = 0; i < lines.length; i++) ctx.drawText(textRenderer, lines[i], x + 7, y + 7 + i * 16, 0xFFF8F1FF, true);
     }
 
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
