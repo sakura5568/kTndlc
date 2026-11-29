@@ -60,7 +60,7 @@ public final class AutoSwapModule extends ClientModule {
         int replacementSlot = findReplacement(client, targetKeyword);
         if (replacementSlot < 0) return;
 
-        int selectedHotbarSlot = client.player.getInventory().getSelectedSlot();
+     int selectedHotbarSlot = client.player.getInventory().selectedSlot;
         client.interactionManager.clickSlot(
                 client.player.currentScreenHandler.syncId,
                 replacementSlot,
@@ -73,7 +73,7 @@ public final class AutoSwapModule extends ClientModule {
 
     private int findReplacement(MinecraftClient client, String keyword) {
         if (keyword == null || keyword.isBlank()) return -1;
-        int selected = client.player.getInventory().getSelectedSlot();
+    int selected = client.player.getInventory().selectedSlot;
         for (int inventoryIndex = 0; inventoryIndex < 36; inventoryIndex++) {
             if (inventoryIndex == selected) continue;
             ItemStack stack = client.player.getInventory().getStack(inventoryIndex);
