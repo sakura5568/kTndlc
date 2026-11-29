@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "ktndlc",
+  "version": "${version}",
+  "name": "kTndlc Client",
+  "description": "A modular client-side Minecraft utility client.",
+  "authors": [
+    "kTndlc"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.ktndlc.client.KTndlcClient"
+    ]
+  },
+  "mixins": [
+    "ktndlc.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.ktndlc.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "InGameHudMixin",
+    "HitMarkerAttackMixin",
+    "HeldItemRendererMixin",
+    "ClientWorldMixin",
+    "BackgroundRendererMixin",
+    "EntityHitboxMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
